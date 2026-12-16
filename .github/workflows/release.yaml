@@ -21,7 +21,7 @@
 #     tag is created through the Git Data API with no custom tagger, so GitHub
 #     signs it on the App's behalf and shows it as Verified.
 #
-# Secrets: the workflow uses the NETEYE_APP_ID variable and the
+# Secrets: the workflow uses the NETEYE_APP_CLIENT_ID variable and the
 #   NETEYE_APP_PRIVATE_KEY secret of the neteye steward GitHub App.
 
 name: Release
@@ -52,7 +52,7 @@ jobs:
         id: generate-token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          app-id: ${{ vars.NETEYE_APP_ID }}
+          client-id: ${{ vars.NETEYE_APP_CLIENT_ID }}
           private-key: ${{ secrets.NETEYE_APP_PRIVATE_KEY }}
           permission-contents: write
 
